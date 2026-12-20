@@ -78,6 +78,9 @@ func Extract(payload []byte) (*Record, []byte, error) {
 	}
 
 	payloadWithoutTSIG := payload[:tsigStartOffset]
+	if len(payloadWithoutTSIG) < headerSize {
+		return nil, payload, ErrMalformedTSIG
+	}
 	binary.BigEndian.PutUint16(payloadWithoutTSIG[10:12], arCount-1)
 
 	return rec, payloadWithoutTSIG, nil
