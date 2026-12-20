@@ -157,12 +157,12 @@ func UnpackRData(qType Type, wire []byte) (string, error) {
 			return "", fmt.Errorf("%w: CAA wire payload too short", ErrInvalidRData)
 		}
 		flags := wire[0]
-		tagLen := int(wire[1])
-		if 2+tagLen > len(wire) {
+		tagEnd := 2 + int(wire[1])
+		if tagEnd > len(wire) {
 			return "", fmt.Errorf("%w: CAA tag exceeds wire bounds", ErrInvalidRData)
 		}
-		tag := string(wire[2 : 2+tagLen])
-		value := string(wire[2+tagLen:])
+		tag := string(wire[2:tagEnd]) //nolint:gosec // G602: bounds verified by tagEnd <= len(wire)
+		value := string(wire[tagEnd:])
 		return fmt.Sprintf("%d %s %s", flags, tag, strconv.Quote(value)), nil
 
 	case TypeDS, TypeDNSKEY, TypeRRSIG, TypeZONEMD:

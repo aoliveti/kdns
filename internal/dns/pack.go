@@ -418,6 +418,9 @@ func TruncateToSlip(buf []byte, written int) int {
 	}
 
 	payload := buf[:written]
+	if len(payload) < headerSize {
+		return written
+	}
 
 	// Set TC (Truncated) bit in header flags word (0x0200)
 	flags := binary.BigEndian.Uint16(payload[2:4]) | 0x0200

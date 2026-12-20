@@ -483,7 +483,7 @@ func ensureStoreDir(dir string) error {
 	if err := os.MkdirAll(dir, storeDirPerm); err != nil {
 		return fmt.Errorf("failed to create store directory: %w", err)
 	}
-	if err := os.Chmod(dir, storeDirPerm); err != nil && !errors.Is(err, os.ErrPermission) {
+	if err := os.Chmod(dir, storeDirPerm); err != nil && !errors.Is(err, os.ErrPermission) { //nolint:gosec // G302: dir is a directory requiring 0750 execute permission for traversal
 		return fmt.Errorf("failed to enforce store directory permissions: %w", err)
 	}
 	return nil
